@@ -12,6 +12,7 @@ import { useLessonProgress } from "@/hooks/useLessonProgress";
 import { useQuizEngine } from "@/hooks/useQuizEngine";
 import { useAssignmentEngine } from "@/hooks/useAssignmentEngine";
 import { useAIChat } from "@/hooks/useAIChat";
+import DocumentView from "@/components/Learn/DocumentView";
 
 const LearnEnvironment = () => {
   const { courseId } = useParams();
@@ -20,8 +21,10 @@ const LearnEnvironment = () => {
   );
 
   // --- Layout state ---
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false); 
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false); 
   const [aiPanelOpen, setAiPanelOpen] = useState(false);
+  
   const [activeActivity, setActiveActivity] = useState(null);
   const [lastLesson, setLastLesson] = useState(null);
 
@@ -34,7 +37,7 @@ const LearnEnvironment = () => {
   const curriculum = course?.curriculum || [
     {
       title: "Module 1: Getting Started",
-      lessons: [{ id: "l1", title: "Welcome", duration: "5:20" }],
+      lessons: [{ id: "l1", title: "Welcome", type: "video", duration: "5:20" }],
     },
   ];
 
@@ -43,12 +46,17 @@ const LearnEnvironment = () => {
     if (!course || activeActivity) return;
     const firstModule = curriculum[0];
     const firstLesson = firstModule.lessons[0];
+    
+    // Fallback to "video" if type is missing
+    const type = firstLesson.type || "video";
+
     setActiveActivity({
-      type: "lesson",
+      type: type, 
       data: firstLesson,
       moduleTitle: firstModule.title,
     });
     setLastLesson({
+      type: type,
       data: firstLesson,
       moduleTitle: firstModule.title,
     });
@@ -58,10 +66,7 @@ const LearnEnvironment = () => {
     return (
       <div className="flex h-screen flex-col items-center justify-center bg-[#0A0A0A] text-white">
         <h1 className="text-2xl font-bold">Course not found</h1>
-        <Link
-          to="/explore"
-          className="mt-6 rounded-lg bg-white px-6 py-2 text-sm font-medium text-black"
-        >
+        <Link to="/explore" className="mt-6 rounded-lg bg-white px-6 py-2 text-sm font-medium text-black">
           Back to Explore
         </Link>
       </div>
@@ -74,33 +79,49 @@ const LearnEnvironment = () => {
     setSidebarOpen(false);
     quiz.setConfirmOpen(false);
     quiz.setReviewOpen(false);
-    if (type === "lesson") setLastLesson({ data, moduleTitle });
+    
+    if (type === "video" || type === "document") {
+      setLastLesson({ data, moduleTitle, type });
+    }
   };
 
   const backToLesson = () => {
     const target = lastLesson || {
       data: curriculum[0].lessons[0],
       moduleTitle: curriculum[0].title,
+      type: "video"
     };
-    handleSelectActivity("lesson", target.data, target.moduleTitle);
+    handleSelectActivity(target.type || "video", target.data, target.moduleTitle);
   };
 
   const renderMainContent = () => {
     if (!activeActivity) return null;
 
-    if (activeActivity.type === "lesson") {
+    // Handle Video
+    if (activeActivity.type === "video" || activeActivity.type === "lesson") {
       return (
         <LessonView
           lesson={activeActivity.data}
           moduleTitle={activeActivity.moduleTitle}
           isComplete={progress.isComplete(activeActivity.data.id)}
-          onMarkComplete={() =>
-            progress.markComplete(activeActivity.data.id)
-          }
+          onMarkComplete={() => progress.markComplete(activeActivity.data.id)}
         />
       );
     }
 
+    // Handle Document
+    if (activeActivity.type === "document") {
+      return (
+        <DocumentView
+          lesson={activeActivity.data}
+          moduleTitle={activeActivity.moduleTitle}
+          isComplete={progress.isComplete(activeActivity.data.id)}
+          onMarkComplete={() => progress.markComplete(activeActivity.data.id)}
+        />
+      );
+    }
+
+    // Handle Quiz
     if (activeActivity.type === "quiz") {
       return (
         <QuizView
@@ -117,9 +138,7 @@ const LearnEnvironment = () => {
           onBackToLesson={backToLesson}
           onStartQuiz={quiz.startQuiz}
           onAnswerSelect={quiz.selectAnswer}
-          onGoToQuestion={(idx) =>
-            quiz.goToQuestion(activeActivity.data, idx)
-          }
+          onGoToQuestion={(idx) => quiz.goToQuestion(activeActivity.data, idx)}
           onHintToggle={quiz.toggleHint}
           onSubmitQuiz={() => quiz.submitQuiz(activeActivity.data)}
           onConfirmSubmit={quiz.setConfirmOpen}
@@ -130,6 +149,7 @@ const LearnEnvironment = () => {
       );
     }
 
+    // Handle Assignment
     if (activeActivity.type === "assignment") {
       const a = activeActivity.data;
       return (
@@ -162,6 +182,8 @@ const LearnEnvironment = () => {
         courseTitle={course.title}
         onOpenAI={() => setAiPanelOpen(true)}
         onOpenSidebar={() => setSidebarOpen(true)}
+        sidebarCollapsed={sidebarCollapsed}
+        onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)}
       />
 
       <div className="relative flex flex-1 overflow-hidden">
@@ -169,7 +191,11 @@ const LearnEnvironment = () => {
           {renderMainContent()}
         </div>
 
-        <DesktopSidebar {...sidebarProps} />
+        <DesktopSidebar 
+          {...sidebarProps} 
+          collapsed={sidebarCollapsed}
+          onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
+        />
       </div>
 
       <MobileSidebar
@@ -189,6 +215,6 @@ const LearnEnvironment = () => {
       />
     </div>
   );
-}
+};
 
 export default LearnEnvironment;

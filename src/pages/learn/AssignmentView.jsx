@@ -1,8 +1,10 @@
 import { ArrowLeft } from "lucide-react";
-import AssignmentInstructions from "@/components/Learn/Assignment/AssignmentInstructions";
-import SubmissionForm from "@/components/Learn/Assignment/SubmissionForm";
-import SubmissionSummary from "@/components/Learn/Assignment/SubmissionSummary";
-import AssignmentSidebar from "@/components/Learn/Assignment/AssignmentSidebar";
+
+// Components
+import AssignmentInstructions from "@/components/Assignment/AssignmentInstructions";
+import SubmissionForm from "@/components/Assignment/SubmissionForm";
+import SubmissionSummary from "@/components/Assignment/SubmissionSummary";
+import AssignmentSidebar from "@/components/Assignment/AssignmentSidebar";
 
 const AssignmentView = ({
   assignment,

@@ -12,24 +12,24 @@ export const courses = [
     lessons: 42,
     rating: 4.9,
     students: 1240,
-    price: 25000, // PAID
+    price: 25000,
     isFree: false,
     thumbnail: null,
     description: "Master modern React from components and hooks to Context, performance, and code splitting.",
-    // ADDED CURRICULUM WITH QUIZ & ASSIGNMENT
     curriculum: [
       {
         title: "Module 1: Getting Started",
         lessons: [
-          { id: "l1", title: "Welcome to React", duration: "5:20", completed: true },
-          { id: "l2", title: "Setting up your environment", duration: "12:05", completed: true },
+          { id: "l1", title: "Welcome to React", type: "video", duration: "5:20" },
+          { id: "l2", title: "Setting up your environment", type: "video", duration: "12:05" },
+          { id: "l_doc1", title: "Course Syllabus", type: "document", duration: "5 min", fileUrl: "/sample.pdf" }
         ],
       },
       {
         title: "Module 2: Core Concepts",
         lessons: [
-          { id: "l3", title: "Understanding Components", duration: "15:10", completed: false, active: true },
-          { id: "l4", title: "Props and State", duration: "22:45", completed: false },
+          { id: "l3", title: "Understanding Components", type: "video", duration: "15:10" },
+          { id: "l4", title: "Props and State", type: "video", duration: "22:45" },
         ],
         quiz: {
           id: "q1",
@@ -38,54 +38,13 @@ export const courses = [
             {
               id: "q1_1",
               question: "What is a React Component?",
-              options: [
-                "A JavaScript function or class that returns UI",
-                "A CSS stylesheet",
-                "A database table",
-                "A browser extension"
-              ],
+              options: ["A JS function returning UI", "A CSS file", "A database", "A browser extension"],
               correctAnswer: 0,
-            },
-            {
-              id: "q1_2",
-              question: "Which hook is used for side effects?",
-              options: ["useState", "useContext", "useEffect", "useReducer"],
-              correctAnswer: 2,
             }
           ]
-        },
-        assignment: {
-          id: "a1",
-          title: "Build a Profile Card",
-          instructions: "Create a React component that accepts name, role, and image props and displays them in a styled card. Submit your CodeSandbox link.",
-          dueDate: "2026-10-30",
         }
-      },
-      {
-        title: "Module 3: Advanced React",
-        lessons: [
-          { id: "l5", title: "Context API", duration: "18:20", completed: false },
-          { id: "l6", title: "Performance Optimization", duration: "16:40", completed: false },
-        ],
       }
     ]
-  },
-  {
-    id: "nextjs-fullstack",
-    title: "Fullstack Next.js & Tailwind CSS",
-    slug: "nextjs-fullstack",
-    mentor: "Eng. Ejaz",
-    category: "Frontend",
-    difficulty: "Intermediate",
-    status: "PUBLISHED",
-    duration: "9h 15m",
-    lessons: 45,
-    rating: 4.9,
-    students: 1120,
-    price: 30000, // PAID
-    isFree: false,
-    thumbnail: null,
-    description: "Build server-rendered web applications with Next.js App Router, React Server Components, and Tailwind.",
   },
 
   // --- BACKEND & FOUNDATIONS ---
@@ -118,7 +77,7 @@ export const courses = [
     lessons: 34,
     rating: 4.8,
     students: 1450,
-    price: 25000, // PAID
+    price: 25000,
     isFree: false,
     thumbnail: null,
     description: "Design and build production-ready REST APIs with Node.js, Express, JWT authentication, and MongoDB.",
@@ -137,7 +96,7 @@ export const courses = [
     lessons: 48,
     rating: 4.7,
     students: 760,
-    price: 30000, // PAID
+    price: 30000,
     isFree: false,
     thumbnail: null,
     description: "Turn raw data into decisions with Pandas, visualization, statistics, and real datasets.",
@@ -190,7 +149,7 @@ export const courses = [
     lessons: 36,
     rating: 4.8,
     students: 1850,
-    price: 20000, // PAID
+    price: 20000,
     isFree: false,
     thumbnail: null,
     description: "Understand how machines learn — regression, classification, clustering, and model evaluation with scikit-learn.",
@@ -207,7 +166,7 @@ export const courses = [
     lessons: 55,
     rating: 5.0,
     students: 2100,
-    price: 45000, // PAID
+    price: 45000,
     isFree: false,
     thumbnail: null,
     description: "Design, build, and ship AI-powered products — from LLM APIs to RAG systems and agents.",
@@ -241,7 +200,7 @@ export const courses = [
     lessons: 58,
     rating: 4.9,
     students: 1320,
-    price: 50000, // PAID
+    price: 50000,
     isFree: false,
     thumbnail: null,
     description: "Build and train neural networks from scratch — tensors, CNNs, RNNs, and transformers using PyTorch.",
@@ -258,7 +217,7 @@ export const courses = [
     lessons: 44,
     rating: 4.8,
     students: 870,
-    price: 35000, // PAID
+    price: 35000,
     isFree: false,
     thumbnail: null,
     description: "Teach machines to read and write — tokenization, embeddings, transformers, and text classification.",
@@ -275,7 +234,7 @@ export const courses = [
     lessons: 46,
     rating: 4.8,
     students: 690,
-    price: 40000, // PAID
+    price: 40000,
     isFree: false,
     thumbnail: null,
     description: "Explore how GANs, VAEs, and diffusion models create images, audio, and text — and build your own.",
@@ -292,7 +251,7 @@ export const courses = [
     lessons: 60,
     rating: 4.9,
     students: 1420,
-    price: 45000, // PAID
+    price: 45000,
     isFree: false,
     thumbnail: null,
     description: "Build autonomous multi-agent systems using LangGraph, CrewAI, AutoGen, and tool-use patterns.",
@@ -309,7 +268,7 @@ export const courses = [
     lessons: 40,
     rating: 4.8,
     students: 1190,
-    price: 35000, // PAID
+    price: 35000,
     isFree: false,
     thumbnail: null,
     description: "Master Retrieval-Augmented Generation with Pinecone, Qdrant, LlamaIndex, and hybrid search pipelines.",
@@ -326,7 +285,7 @@ export const courses = [
     lessons: 52,
     rating: 4.9,
     students: 860,
-    price: 50000, // PAID
+    price: 50000,
     isFree: false,
     thumbnail: null,
     description: "Customize open-source LLMs using LoRA, QLoRA, DPO, and Unsloth on single or multi-GPU environments.",
@@ -360,7 +319,7 @@ export const courses = [
     lessons: 35,
     rating: 4.8,
     students: 730,
-    price: 30000, // PAID
+    price: 30000,
     isFree: false,
     thumbnail: null,
     description: "Combine vision, audio, and text models to build intelligent applications using GPT-4o and Whisper.",
@@ -377,7 +336,7 @@ export const courses = [
     lessons: 45,
     rating: 4.9,
     students: 510,
-    price: 40000, // PAID
+    price: 40000,
     isFree: false,
     thumbnail: null,
     description: "Understand Q-learning, Policy Gradients, RLHF, and AI alignment mechanisms for complex decision-making.",
@@ -394,7 +353,7 @@ export const courses = [
     lessons: 41,
     rating: 4.8,
     students: 940,
-    price: 35000, // PAID
+    price: 35000,
     isFree: false,
     thumbnail: null,
     description: "Deploy, monitor, and scale machine learning and LLM microservices with Docker, Kubernetes, and vLLM.",
@@ -445,7 +404,7 @@ export const courses = [
     lessons: 32,
     rating: 4.8,
     students: 620,
-    price: 25000, // PAID
+    price: 25000,
     isFree: false,
     thumbnail: null,
     description: "Run compact AI models locally on mobile devices and single-board computers using Ollama and ONNX.",
@@ -479,7 +438,7 @@ export const courses = [
     lessons: 31,
     rating: 4.8,
     students: 580,
-    price: 28000, // PAID
+    price: 28000,
     isFree: false,
     thumbnail: null,
     description: "Build real-time speech-to-text and text-to-speech pipelines using Whisper, ElevenLabs, and Deepgram.",
@@ -496,7 +455,7 @@ export const courses = [
     lessons: 38,
     rating: 4.8,
     students: 490,
-    price: 38000, // PAID
+    price: 38000,
     isFree: false,
     thumbnail: null,
     description: "Leverage machine learning and LLMs for anomaly detection, malware analysis, and automated security audit workflows.",
@@ -513,7 +472,7 @@ export const courses = [
     lessons: 47,
     rating: 4.9,
     students: 410,
-    price: 42000, // PAID
+    price: 42000,
     isFree: false,
     thumbnail: null,
     description: "Learn PyTorch Geometric to build graph neural networks and structure enterprise knowledge graphs.",
@@ -530,7 +489,7 @@ export const courses = [
     lessons: 39,
     rating: 4.9,
     students: 650,
-    price: 40000, // PAID
+    price: 40000,
     isFree: false,
     thumbnail: null,
     description: "Apply computer vision and deep learning to medical imaging analysis, diagnostics, and health datasets.",
@@ -549,7 +508,7 @@ export const courses = [
     lessons: 50,
     rating: 4.9,
     students: 1150,
-    price: 30000, // PAID
+    price: 30000,
     isFree: false,
     thumbnail: null,
     description: "Build connected IoT devices, sensor networks, and Wi-Fi/Bluetooth microcontrollers with ESP32 and C++.",
@@ -566,7 +525,7 @@ export const courses = [
     lessons: 40,
     rating: 4.9,
     students: 780,
-    price: 35000, // PAID
+    price: 35000,
     isFree: false,
     thumbnail: null,
     description: "Deploy ultra-low-power machine learning models onto microcontrollers using TensorFlow Lite for Microcontrollers.",

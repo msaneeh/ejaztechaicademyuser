@@ -1,8 +1,6 @@
 export const userProfile = {
   bio: "Frontend developer passionate about building clean, accessible user interfaces. Currently mastering React and AI Engineering.",
-  location: "Lagos, Nigeria",
   joinedDate: "Joined August 2024",
-  interests: ["Frontend", "AI", "UI/UX Design"],
 };
 
 export const certificates = [

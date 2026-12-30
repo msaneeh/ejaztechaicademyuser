@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-export default function FinalCTA() {
+ const FinalCTA = () => {
   return (
     <section className="relative overflow-hidden border-t border-border bg-secondary/40 py-20 sm:py-24">
-      {/* Subtle radial glow behind the panel */}
+      
       <div
         aria-hidden
         className="
@@ -16,7 +16,7 @@ export default function FinalCTA() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex justify-center">
-          {/* Glass panel */}
+        
           <div
             className="
               w-full max-w-3xl rounded-3xl
@@ -43,7 +43,7 @@ export default function FinalCTA() {
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link
-                to="/register"
+                to="/auth"
                 className="
                   group inline-flex h-12 items-center justify-center gap-2
                   rounded-full bg-primary px-7
@@ -54,7 +54,7 @@ export default function FinalCTA() {
                   focus-visible:ring-offset-background
                 "
               >
-                Start Learning — it's free
+                Start Learning, it's free
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
 
@@ -83,3 +83,5 @@ export default function FinalCTA() {
     </section>
   );
 }
+
+export default FinalCTA;

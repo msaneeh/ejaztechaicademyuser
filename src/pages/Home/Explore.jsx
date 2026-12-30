@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
+// Mock Data
 import { courses } from "@/mockData/courses";
+
 import SearchBar from "@/components/SearchBar";
-import ExploreFilters from "@/components/ExploreFilters";
+import ExploreFilters from "@/components/Explore/ExploreFilters";
 import CourseCard from "@/components/CourseCard";
 
 const CATEGORIES = ["All", "Frontend", "Backend", "AI", "Data", "Design"];
@@ -34,7 +36,6 @@ const Explore = () => {
 
   return (
     <div className="space-y-8 pb-12">
-      {/* ---------------- Page Header ---------------- */}
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">

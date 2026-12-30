@@ -1,9 +1,11 @@
 import { useState } from "react";
 
 import initialNotifications from "@/mockData/notificationData";
-import NotifcationHeader from "@/components/NotifcationHeader";
-import NotificationTabs from "@/components/NotificationTabs";
-import NotificationList from "@/components/NotificationList";
+
+// Compoenents
+import NotifcationHeader from "@/components/Notifications/NotifcationHeader";
+import NotificationTabs from "@/components/Notifications/NotificationTabs";
+import NotificationList from "@/components/Notifications/NotificationList";
 
 const TABS = [
   { id: "all", label: "All notifications" },

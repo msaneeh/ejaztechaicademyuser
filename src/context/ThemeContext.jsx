@@ -5,34 +5,43 @@ const ThemeContext = createContext(null);
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     // Check local storage first
-    const stored = localStorage.getItem("ejaztech_theme");
-    if (stored) return stored;
-    
-    // If not, check system preference
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
+    const saved = localStorage.getItem("ejaztech_tutor_theme");
+    if (saved) return saved;
+    // Default to system
+    return "system";
   });
 
   useEffect(() => {
     const root = window.document.documentElement;
     
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    
-    localStorage.setItem("ejaztech_theme", theme);
+    const applyTheme = (newTheme) => {
+      root.classList.remove("light", "dark");
+      
+      if (newTheme === "system") {
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        root.classList.add(systemTheme);
+      } else {
+        root.classList.add(newTheme);
+      }
+    };
+
+    applyTheme(theme);
+    localStorage.setItem("ejaztech_tutor_theme", theme);
+
+    // Listen for system changes if in system mode
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = () => {
+      if (theme === "system") {
+        applyTheme("system");
+      }
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

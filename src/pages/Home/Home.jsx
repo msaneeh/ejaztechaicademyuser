@@ -8,11 +8,13 @@ import {
   recommendedCourses,
 } from "@/mockData/homeData";
 
-import HomeStat from "@/components/HomeStat";
-import RecentCouses from "@/components/RecentCouses";
-import HomeHeader from "@/components/HomeHeader";
-import WhereYouLeft from "@/components/WhereYouLeft";
-import RecommendedCourses from "@/components/RecommendedCourses";
+// Components
+
+import HomeHeader from "@/components/Home/HomeHeader";
+import WhereYouLeft from "@/components/Home/WhereYouLeft";
+import HomeStat from "@/components/Home/HomeStat";
+import RecentCouses from "@/components/Home/RecentCouses";
+import RecommendedCourses from "@/components/Home/RecommendedCourses";
 
 const Home = () => {
   const { user } = useAuth();
@@ -27,14 +29,12 @@ const Home = () => {
       
       <HomeHeader day={today} name={firstName} />
 
-      <WhereYouLeft course={continueCourse} />
+      <WhereYouLeft course={continueCourse} /> 
 
-      {/* ---------------- Stats ---------------- */}
       <HomeStat sta={stats} />
-      {/* ---------------- Recent courses ---------------- */}
+
       <RecentCouses rectCourses={recentCourses} />
 
-      {/* ---------------- Recommended ---------------- */}
       <RecommendedCourses recCourses={recommendedCourses} />
     </div>
   );

@@ -26,7 +26,7 @@ import {  Home, Compass, Search } from "lucide-react";
           <img
             src="/logo.jpg"
             alt="EJAZTECH.AI"
-            className="h-12 w-12 rounded-full object-contain"
+            className="h-30 w-auto rounded-full object-contain"
           />
         </div>
 

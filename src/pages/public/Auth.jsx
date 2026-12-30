@@ -28,15 +28,14 @@ const Auth = () => {
           <span>Back to Home</span>
         </Link>
         <div className="mx-auto w-full max-w-sm">
-          {/* Brand */}
+         
           <div
             className="inline-flex items-center transition-opacity hover:opacity-80"
             aria-label="EJAZTECH home"
           >
-            <img src="/logo.jpg" alt="EJAZTECH.AI" className="h-12 w-auto rounded-full" />
+            <img src="/logo.jpg" alt="EJAZTECH.AI" className="h-18 w-auto rounded-full" />
           </div>
 
-          {/* Heading */}
           <div className="mt-10">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               {isLogin ? "Welcome back" : "Create your account"}
@@ -48,12 +47,10 @@ const Auth = () => {
             </p>
           </div>
 
-          {/* Form */}
           <div className="mt-8">
             <AuthForm mode={mode} />
           </div>
 
-          {/* Switch mode */}
           <p className="mt-8 text-center text-sm text-muted-foreground">
             {isLogin ? (
               <>
@@ -82,7 +79,6 @@ const Auth = () => {
         </div>
       </div>
 
-      {/* ---------- Right: visual side (desktop only) ---------- */}
       <div className="relative hidden lg:flex lg:w-1/2 items-center justify-center border-l border-border bg-secondary/40">
         <div className="max-w-md px-12 text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -94,8 +90,8 @@ const Auth = () => {
             Every course.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Mentor-led courses, lesson-level progress, an AI assistant that
-            knows exactly which lesson you're on — and certificates when you
+            Instructor-led courses, lesson-level progress, an AI assistant that
+            knows exactly which lesson you're on, and certificates when you
             finish.
           </p>
         </div>

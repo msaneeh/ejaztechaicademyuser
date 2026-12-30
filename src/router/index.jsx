@@ -14,6 +14,14 @@ import LandingPage from "@/pages/public/LandingPage";
 import Auth from "@/pages/public/Auth";
 import ForgotPassword from "@/pages/public/ForgotPassword";
 import NotFound from "@/pages/public/NotFound";
+import Help from "@/pages/public/Help";
+import Contact from "@/pages/public/Contact";
+import Teach from "@/pages/public/Teach";
+import Terms from "@/pages/public/Terms";
+import Privacy from "@/pages/public/Privacy";
+import Cookies from "@/pages/public/Cookies";
+import Verify from "@/pages/public/Verify";
+import  About  from "@/pages/public/About";
 
 // Student pages
 import Home from "@/pages/Home/Home";
@@ -39,6 +47,14 @@ export default function AppRouter() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/teach" element={<Teach />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/cookies" element={<Cookies />} />
+        <Route path="/verify" element={<Verify />} />
+        <Route path="/about" element={<About />} />
       {/* </Route> */}
 
       

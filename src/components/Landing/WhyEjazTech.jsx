@@ -5,13 +5,13 @@ const features = [
     icon: Bot,
     title: "AI learning assistant",
     description:
-      "An AI that knows exactly which lesson you're on — ask it to explain, summarize, or quiz you.",
+      "An AI that knows exactly which lesson you're on, ask it to explain, summarize, or quiz you.",
   },
   {
     icon: Users,
-    title: "Mentor-built courses",
+    title: "Instructor-built courses",
     description:
-      "Every course is created and maintained by a real mentor — not a template library.",
+      "Every course is created and maintained by a real instructor, not a template library.",
   },
   {
     icon: BarChart3,
@@ -27,11 +27,11 @@ const features = [
   },
 ];
 
-export default function WhyEjazTech() {
+ const WhyEjazTech = () => {
   return (
     <section className="border-y border-border bg-secondary/40 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+        
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
             Why EjazTech.AI
@@ -40,12 +40,12 @@ export default function WhyEjazTech() {
             A learning platform built for people who ship
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Everything you need to go from curious to capable — without the
+            Everything you need to go from curious to capable, without the
             noise.
           </p>
         </div>
 
-        {/* Grid */}
+        
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, description }) => (
             <div
@@ -83,3 +83,5 @@ export default function WhyEjazTech() {
     </section>
   );
 }
+
+export default WhyEjazTech;

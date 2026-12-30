@@ -20,7 +20,7 @@ export default function DesktopActions({ user, isLoggedIn, loading, onLogout }) 
   return (
     <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
       
-      <NavLink to="" className={navLinkClass}>
+      <NavLink to="/teach" className={navLinkClass}>
         Teach on EjazTech.AI
       </NavLink>
 

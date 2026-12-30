@@ -6,13 +6,23 @@ import {
   Bell,
   Shield,
   Sun,
+  Moon,
+  Monitor
 } from "lucide-react";
 
-import SettingsSidebar from "@/components/SettingsSidebar";
-import AccountSettings from "@/components/AccountSettings";
-import AppearanceSettings from "@/components/AppearanceSettings";
-import NotificationSettings from "@/components/NotificationSettings";
-import SecuritySettings from "@/components/SecuritySettings";
+import { useTheme } from "@/context/ThemeContext";
+
+import SettingsSidebar from "@/components/Settings/SettingsSidebar";
+import AccountSettings from "@/components/Settings/AccountSettings";
+import AppearanceSettings from "@/components/Settings/AppearanceSettings";
+import NotificationSettings from "@/components/Settings/NotificationSettings";
+import SecuritySettings from "@/components/Settings/SecuritySettings";
+
+const THEMES = [
+  { id: "light", label: "Light", icon: Sun },
+  { id: "dark", label: "Dark", icon: Moon },
+  { id: "system", label: "System", icon: Monitor },
+];
 
 const TABS = [
   { id: "account", label: "Account", icon: User },
@@ -23,6 +33,7 @@ const TABS = [
 
 const Settings = () => {
   const [activeTab, setActiveTab] = useState("account");
+  const { theme, setTheme } = useTheme();
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 pb-12">
@@ -54,7 +65,9 @@ const Settings = () => {
         {/* ---------------- Content Area ---------------- */}
         <div className="flex-1 rounded-2xl border border-ink-line bg-surface p-6 sm:p-8">
           {activeTab === "account" && <AccountSettings />}
-          {activeTab === "appearance" && <AppearanceSettings />}
+          {activeTab === "appearance" && (
+  <AppearanceSettings THEMES={THEMES} theme={theme} setTheme={setTheme} />
+)}
           {activeTab === "notifications" && <NotificationSettings />}
           {activeTab === "security" && <SecuritySettings />}
 

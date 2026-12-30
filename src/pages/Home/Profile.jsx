@@ -6,25 +6,35 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 
 import { userProfile, certificates } from "@/mockData/profileData";
-import ProfileHeader from "@/components/ProfileHeader";
-import ProfileStats from "@/components/ProfileStats";
+import ProfileHeader from "@/components/Profile/ProfileHeader";
+import ProfileStats from "@/components/Profile/ProfileStats";
 
 const Profile = () => {
   const { user } = useAuth();
-  const [isEditing, setIsEditing] = useState(false);
 
-  const editHandler = () => {
-    setIsEditing(!isEditing)
-  }
+  const handleAvatarChange = async (file) => {
+  const formData = new FormData();
+  formData.append("avatar", file);
+
+  const res = await fetch("/api/user/avatar", {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) throw new Error("Upload failed");
+
+  const { avatarUrl } = await res.json();
+  setUser((prev) => ({ ...prev, avatar: avatarUrl }));
+};
+
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 pb-12">
       {/* ---------------- Header / Cover ---------------- */}
-      <ProfileHeader 
-      user={user} 
-      editHandler={editHandler}
-      userProfile={userProfile}
-      />
+     <ProfileHeader
+  user={user}
+  userProfile={userProfile}
+  onAvatarChange={handleAvatarChange}
+/>
 
       {/* ---------------- Stats Grid ---------------- */}
       <ProfileStats certificates={certificates} />
@@ -70,32 +80,6 @@ const Profile = () => {
           <p className="text-sm text-ink-soft">No certificates earned yet. Keep learning!</p>
         )}
       </section>
-
-      {/* ---------------- Edit Profile Modal (Placeholder for later) ---------------- */}
-      {isEditing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl border border-ink-line bg-surface p-6 shadow-xl">
-            <h2 className="text-lg font-semibold text-ink">Edit Profile</h2>
-            <p className="mt-1 text-sm text-ink-soft">
-              Profile editing form will go here (using React Hook Form + Zod).
-            </p>
-            <div className="mt-6 flex justify-end gap-3">
-              <button
-                onClick={() => setIsEditing(false)}
-                className="rounded-full px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/5"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => setIsEditing(false)}
-                className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-canvas"
-              >
-                Save
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

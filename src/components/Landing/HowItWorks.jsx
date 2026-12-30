@@ -28,7 +28,7 @@ export default function HowItWorks() {
   return (
     <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
             How it works
@@ -38,9 +38,9 @@ export default function HowItWorks() {
           </h2>
         </div>
 
-        {/* Steps */}
+
         <div className="relative mt-16">
-          {/* Connecting line — desktop only */}
+
           <div
             aria-hidden
             className="
@@ -55,7 +55,6 @@ export default function HowItWorks() {
                 key={number}
                 className="relative flex flex-col items-center text-center lg:items-start lg:text-left"
               >
-                {/* Icon tile — sits on top of the connecting line */}
                 <span
                   className="
                     relative z-10 inline-flex h-16 w-16 items-center justify-center
@@ -65,8 +64,6 @@ export default function HowItWorks() {
                 >
                   <Icon className="h-6 w-6" />
                 </span>
-
-                {/* Step number */}
                 <p
                   className="
                     mt-5 text-xs font-medium uppercase tracking-[0.2em]

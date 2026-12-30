@@ -2,6 +2,8 @@ import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+
+// Components
 import SelectCourses from "@/components/CheckOut/SelectCourses";
 import OrderSummary from "@/components/CheckOut/OrderSummary";
 import PaymentModal from "@/components/CheckOut/PaymentModal";

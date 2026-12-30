@@ -1,4 +1,3 @@
-// src/components/Navbar/index.jsx
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, Search, ShoppingCart } from "lucide-react";

@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
       name: email.split("@")[0] || "Student",
       email,
       role,
-      avatar: "/avatar.png",
+      avatar: "/Avatar.png",
     };
     setUser(fakeUser);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(fakeUser));
@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
       name: name || email.split("@")[0] || "Student",
       email,
       role,
-      avatar: "/avatar.png",
+      avatar: "/Avatar.png",
     };
     setUser(fakeUser);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(fakeUser));

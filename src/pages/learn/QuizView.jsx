@@ -1,7 +1,7 @@
 import { getQuizState } from "@/utils/quizSelectors";
-import QuizIntro from "@/components/Learn/Quiz/QuizIntro";
-import QuizTaking from "@/components/Learn/Quiz/QuizTaking";
-import QuizResults from "@/components/Learn/Quiz/QuizResults";
+import QuizIntro from "@/components/Quiz/QuizIntro";
+import QuizTaking from "@/components/Quiz/QuizTaking";
+import QuizResults from "@/components/Quiz/QuizResults";
 
 const QuizView = (props) => {
   const { quiz } = props;

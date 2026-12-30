@@ -2,9 +2,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/hooks/useAuth";
-import CartEmptyState from "@/components/CartEmptyState";
-import CartItems from "@/components/CartItems";
-import CartOrder from "@/components/CartOrder";
+
+import CartEmptyState from "@/components/Cart/CartEmptyState";
+import CartItems from "@/components/Cart/CartItems";
+import CartOrder from "@/components/Cart/CartOrder";
 
 const Cart = () => {
   const { cartItems, removeFromCart, cartTotal } = useCart();

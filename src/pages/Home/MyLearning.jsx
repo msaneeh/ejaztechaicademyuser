@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { Search } from "lucide-react";
 import { courses } from "@/mockData/courses";
+
 // components
 import SearchBar from "@/components/SearchBar";
-import MyLearningCard from "@/components/MyLearningCard";
 import GlobalEmptyState from "@/components/GlobalEmptyState";
-import MylearningTabs from "@/components/MylearningTabs";
+import MyLearningCard from "@/components/MyLearning/MyLearningCard";
+import MylearningTabs from "@/components/MyLearning/MylearningTabs";
 
 const TABS = [
   { id: "all", label: "All courses" },
@@ -74,7 +75,7 @@ const MyLearning = () => {
       ) : (
         <>
           <section className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            {/* PASS THE MISSING PROPS HERE */}
+
             <MylearningTabs 
               Tabs={TABS} 
               activeTab={activeTab} 

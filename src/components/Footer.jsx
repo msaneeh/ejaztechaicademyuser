@@ -4,9 +4,6 @@ const columns = [
   {
     title: "Platform",
     links: [
-      { label: "Courses", to: "/courses" },
-      { label: "Mentors", to: "/mentors" },
-      { label: "Pricing", to: "/pricing" },
       { label: "Teach on EjazTech.AI", to: "/teach" },
     ],
   },
@@ -14,17 +11,15 @@ const columns = [
     title: "Company",
     links: [
       { label: "About", to: "/about" },
-      { label: "Careers", to: "/careers" },
       { label: "Contact", to: "/contact" },
-      { label: "Blog", to: "/blog" },
     ],
   },
   {
     title: "Legal",
     links: [
       { label: "Terms", to: "/terms" },
-      { label: "Privacy", to: "/privacy" },
-      { label: "Cookies", to: "/cookies" },
+      { label: "Privacy & Policy", to: "/privacy" },
+      { label: "Cookies Policy", to: "/cookies" },
       { label: "Verify a certificate", to: "/verify" },
     ],
   },
@@ -37,17 +32,17 @@ const socials = [
   { label: "YouTube",     to: "https://youtube.com",  Icon: YoutubeIcon },
 ];
 
-export default function Footer() {
+const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        {/* Top: brand + columns */}
+       
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand block */}
+      
           <div className="lg:col-span-5">
-            <Link
+            <div
               to="/"
               className="inline-flex items-center transition-opacity hover:opacity-80"
               aria-label="EJAZTECH home"
@@ -55,9 +50,9 @@ export default function Footer() {
               <img
                 src="/logo.jpg"
                 alt="EJAZTECH.AI"
-                className="h-12 w-auto object-contain"
+                className="h-20 w-auto rounded-full object-contain"
               />
-            </Link>
+            </div>
 
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
               A learning platform for builders. Mentor-led courses, lesson-level
@@ -70,7 +65,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Link columns */}
+         
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             {columns.map((column) => (
               <div key={column.title}>
@@ -97,7 +92,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom: legal + socials */}
+       
         <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-border pt-8 sm:flex-row">
           <p className="text-xs text-muted-foreground">
             © {year} EJAZTECH.AI · All rights reserved.
@@ -128,6 +123,8 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default Footer;
 
 /* ------------------------------------------------------------------ */
 /* Inline social icons — self-contained, no library dependency         */

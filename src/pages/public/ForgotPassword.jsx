@@ -3,10 +3,8 @@ import { Link, } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 // components
-import RequestPassWordStage from "@/components/Auth/RequestPassWordStage";
-import SentPasswordStage from "@/components/Auth/SentPasswordStage";
-
-
+import RequestPassWordStage from "@/components/ForgetPassword/RequestPassWordStage";
+import SentPasswordStage from "@/components/ForgetPassword/SentPasswordStage";
 
 
 const ForgotPassword = () => {

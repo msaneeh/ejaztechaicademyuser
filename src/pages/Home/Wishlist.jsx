@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { courses } from "@/mockData/courses"; // Import global data
+import { courses } from "@/mockData/courses";
+
+// Components
 import SearchBar from "@/components/SearchBar";
-import WishlistCard from "@/components/WishlistCard";
-import WishListEmptyState from "@/components/WishListEmptyState";
+import WishlistCard from "@/components/Wishlist/WishlistCard";
+import WishListEmptyState from "@/components/Wishlist/WishListEmptyState";
 
 const Wishlist = () => {
   const [savedCourses, setSavedCourses] = useState([]);

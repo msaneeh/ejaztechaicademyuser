@@ -12,11 +12,9 @@ export default function FeaturedCourses() {
     active === "All"
       ? courses.slice(0, 4)
       : courses.filter((c) => c.category === active).slice(0, 4);
-
   return (
     <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -26,12 +24,12 @@ export default function FeaturedCourses() {
               Courses you can start today
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Hand-picked, mentor-built, and structured for real progress.
+              Hand-picked and structured for real progress.
             </p>
           </div>
 
           <Link
-            to="/courses"
+            to="/"
             className="
               group inline-flex items-center gap-2 text-sm font-medium
               text-foreground transition hover:opacity-70
@@ -42,7 +40,6 @@ export default function FeaturedCourses() {
           </Link>
         </div>
 
-        {/* Category pills */}
         <div className="mt-8 flex flex-wrap gap-2">
           {categories.map((cat) => {
             const isActive = cat === active;
@@ -64,14 +61,12 @@ export default function FeaturedCourses() {
           })}
         </div>
 
-        {/* Grid */}
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
         </div>
 
-        {/* Empty state (rare, but safe) */}
         {visible.length === 0 && (
           <p className="mt-10 text-center text-sm text-muted-foreground">
             No courses in this category yet.

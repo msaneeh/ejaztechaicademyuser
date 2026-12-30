@@ -4,6 +4,8 @@ import { AlertCircle } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useCourseEnrollment } from "@/hooks/useCourseEnrollment";
 import { courses } from "@/mockData/courses";
+
+// Components
 import CourseHero from "@/components/CourseDetail/CourseHero";
 import CourseWhatYouLearn from "@/components/CourseDetail/CourseWhatYouLearn";
 import CourseCurriculum from "@/components/CourseDetail/CourseCurriculum";
